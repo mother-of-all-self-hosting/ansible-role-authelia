@@ -61,7 +61,7 @@
           community.docker.docker_network:
             name: "{{ authelia_container_network }}"
             state: absent
-          register: authelia_network_deletion_result
+          register: authelia_network_deletion_result_ansible_module
 
         - name: Ensure Authelia container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -69,9 +69,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ authelia_container_network }}
-          register: authelia_network_deletion_result
-          changed_when: authelia_container_network in authelia_network_deletion_result.stdout
-          failed_when: authelia_network_deletion_result.rc != 0 and 'not found' not in authelia_network_deletion_result.stderr
+          register: authelia_network_deletion_result_command
+          changed_when: authelia_container_network in authelia_network_deletion_result_command.stdout
+          failed_when: authelia_network_deletion_result_command.rc != 0 and 'not found' not in authelia_network_deletion_result_command.stderr
 
 - name: Check existence of Authelia local config path
   ansible.builtin.stat:
