@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -52,6 +52,10 @@ Tests a standard Authelia installation: the file-based authentication backend wi
 Besides checking that Authelia serves its health endpoint and its login portal, the scenario logs the test user in through the first-factor API, checks that the session cookie it hands back really identifies that user, and checks that a wrong password is rejected.
 
 The user's credentials live in `molecule/default/vars/credentials.yml` rather than in `molecule/default/molecule.yml`, because Molecule expands anything that looks like an environment variable in the latter, and an argon2id password hash is full of dollar signs.
+
+### `default-stale-container`
+
+Tests that Authelia is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ### `mariadb-valkey`
 
