@@ -31,6 +31,8 @@
     - { "old": "authelia_container_labels_traefik_forwardAuth_address_rd", "new": "authelia_config_session_authelia_url" }
     - { "old": "authelia_http_header_content_permission_policy", "new": "authelia_http_header_permissions_policy" }
     - { "old": "authelia_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "authelia_http_header_xss_protection", "new": "<removed> (deprecated; use authelia_http_header_content_security_policy instead)" }
+    - { "old": "authelia_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: (Deprecation) Catch and report outdated custom configuration
   ansible.builtin.fail:

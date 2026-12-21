@@ -135,7 +135,6 @@ authelia_container_labels_traefik_additional_response_headers: "{{ authelia_cont
 authelia_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': authelia_http_header_xss_protection} if authelia_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': authelia_http_header_content_type_options} if authelia_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': authelia_http_header_content_security_policy} if authelia_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': authelia_http_header_permissions_policy} if authelia_http_header_permissions_policy else {})
@@ -195,22 +194,11 @@ authelia_http_header_content_security_policy: frame-ancestors 'self'
 
 # Specifies the value of the `Permissions-Policy` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-authelia_http_header_permissions_policy: "{{ 'interest-cohort=()' if authelia_floc_optout_enabled else '' }}"
+authelia_http_header_permissions_policy: ""
 
 # Specifies the value of the `Strict-Transport-Security` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
 authelia_http_header_strict_transport_security: "max-age=31536000; includeSubDomains{{ '; preload' if authelia_hsts_preload_enabled else '' }}"
-
-# Controls whether to send a "Permissions-Policy interest-cohort=();" header along with all responses
-#
-# Learn more about what it is here:
-# - https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
-# - https://paramdeo.com/blog/opting-your-website-out-of-googles-floc-network
-# - https://amifloced.org/
-#
-# Of course, a better solution is to just stop using browsers (like Chrome), which participate in such tracking practices.
-# See: `authelia_http_header_permissions_policy`
-authelia_floc_optout_enabled: true
 
 # Controls if HSTS preloading is enabled
 #
