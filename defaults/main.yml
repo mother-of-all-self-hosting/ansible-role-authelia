@@ -176,14 +176,6 @@ authelia_process_extra_arguments_custom: []
 # For non-Traefik setups, we use the default healthcheck interval (30s) to decrease overhead.
 authelia_container_health_interval: "{{ '5s' if authelia_container_labels_traefik_enabled else '30s' }}"
 
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-authelia_http_header_xss_protection: "1; mode=block"
-
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
 authelia_http_header_content_type_options: nosniff
