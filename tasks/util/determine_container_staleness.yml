@@ -59,6 +59,8 @@
       loop:
         - "{{ authelia_base_path }}/env"
         - "{{ authelia_base_path }}/labels"
+        - "{{ authelia_config_path }}/configuration.yml"
+        - "{{ authelia_config_user_database_path }}"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ authelia_identifier }}.service"
 
 - name: Determine whether Authelia container is stale
